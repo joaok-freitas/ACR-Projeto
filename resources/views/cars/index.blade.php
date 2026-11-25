@@ -3,7 +3,52 @@
 @section('title', 'Rent a Car - Carros')
 
 @section('content')
+<div id="contentBox">
+    @foreach ($cars as $car)
+        <div class="productBox">
+            <div class="productImage">
+                <img src="{{  $car->img }}">
+            </div>
+            <div class="productName">
+                <h2>{{  $car->Model }} {{ $car->make }}</h2>
+            </div>
+            <div class="productCost">
+                <h2>{{  $car->price_per_day }}</h2>
+            </div>
 
+            <div class="productButtons">
+                <a href="{{ route('products.show', $produto->id) }}">
+                    <div class="button">
+                        Detalhes
+                    </div>
+                </a>
+
+                <div class="button">
+                    Alugar
+                </div>
+            </div>
+            @auth
+                @if( Auth::user()->isAdmin)
+                    <div class="deleteButton" onclick="submitForm('destroy_{{ $car->id }}')"
+                        title="Eliminar {{ $car->model }}">
+                        <img src="/img/delete.svg">
+                        <form id="destroy_{{ $car->id }}" action="{{ route('products.destroy',$car->id) }}"
+                            method="POST">
+                            @csrf
+                            @method('DELETE')
+                        </form>
+                    </div>
+                    <a href="{{ route('products.edit', $car->id) }}">
+                        <div class="editButton" title="Editar {{ $car->model }}">
+                            <img src="/img/edit.svg">
+                        </div>
+                    </a>
+                @endif
+            @endauth
+        </div>
+
+    @endforeach
+</div>
 @endsection
 
 
