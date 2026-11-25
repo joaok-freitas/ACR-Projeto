@@ -6,6 +6,7 @@ use App\Http\Controllers\RentalController;
 use App\Http\Controllers\VclassController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', [CarController::class, 'highlight'])->name('cars.highlight');
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 Route::get('/cars/create', [CarController::class, 'create'])->middleware('auth')->name('cars.create');
 Route::get('/cars/edit/{id}', [CarController::class, 'edit'])->middleware('auth')->name('cars.edit');
@@ -24,11 +25,6 @@ Route::delete('/vclass/{id}', [VclassController::class, 'destroy'])->middleware(
 
 Route::get('/rentals', [RentalController::class, 'index'])->middleware('auth')->name('rental.index');
 Route::post('/vendas/store/{c_id}', [RentalController::class, 'store'])->middleware('auth')->name('rental.store');
-
-
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

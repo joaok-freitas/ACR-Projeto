@@ -8,6 +8,12 @@ use App\Http\Requests\UpdateCarRequest;
 
 class CarController extends Controller
 {
+    public function highlight()
+    {
+        $car = Car::inRandomOrder()->first();
+        return view('welcome', ['car' => $car]);
+
+    }
     /**
      * Display a listing of the resource.
      */
