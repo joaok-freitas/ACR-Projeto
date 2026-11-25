@@ -3,11 +3,25 @@
 @section('title', 'Rent a Car - Carros')
 
 @section('content')
+<h3>
+    <a href="{{ route('cars.index') }}"
+        @if($idVclassAtiva == null)
+            class="selected"
+        @endif
+        >Todos os veículos</a>
+    @foreach ($vclasses as $vclass)
+        <a href="{{ route('vclass.cars', $vclass->id) }}"
+            @if($vclass->id == $idVclassAtiva)
+                class="selected"
+            @endif
+            >{{ $vclass->name }}</a>
+    @endforeach
+</h3>
 <div id="contentBox">
     @foreach ($cars as $car)
         <div class="productBox">
             <div class="productImage">
-                <img src="{{  $car->img }}">
+                <img src="{{  $car->image }}">
             </div>
             <div class="productName">
                 <h2>{{  $car->Model }} {{ $car->make }}</h2>
@@ -17,7 +31,7 @@
             </div>
 
             <div class="productButtons">
-                <a href="{{-- {{ route('cars.show', $car->id) }}  --}}">
+                <a href="{{ route('cars.show', $car->id) }}">
                     <div class="button">
                         Detalhes
                     </div>
@@ -27,7 +41,7 @@
                     Alugar
                 </div>
             </div>
-            {{-- @auth
+            @auth
                 @if( Auth::user()->isAdmin)
                     <div class="deleteButton" onclick="submitForm('destroy_{{ $car->id }}')"
                         title="Eliminar {{ $car->model }}">
@@ -44,7 +58,7 @@
                         </div>
                     </a>
                 @endif
-            @endauth --}}
+            @endauth
         </div>
 
     @endforeach

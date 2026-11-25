@@ -8,12 +8,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vclass extends Model
 {
+    protected $fillable = [
+    "name",
+    "description"
+    ];
     /**
      * Get all of the cars for the Vclass
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function car(): HasMany
+    public function cars(): HasMany
     {
         return $this->hasMany(Car::class, 'vclass_id', 'id');
     }

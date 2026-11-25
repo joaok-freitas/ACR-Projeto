@@ -9,6 +9,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Car extends Model
 {
+    protected $fillable = [
+        "make",
+        "model",
+        "year",
+        "color",
+        "image",
+        "license_plate",
+        "price_per_day",
+        "vclass_id"
+    ];
     public function Vclass(): BelongsTo
     {
         return $this->belongsTo(Vclass::class, 'vclass_id', 'id');
