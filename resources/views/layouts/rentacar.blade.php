@@ -38,7 +38,8 @@
         @yield('content')
     </div>
     <footer>
-        <p>Todos os direitos reservados &copy; 2026</p>
+        <p><a href="{{ route('contact') }}">Contactos</a> - Todos os direitos reservados &copy; 2026</p>
+
     </footer>
 
 </body>
