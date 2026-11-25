@@ -2,9 +2,29 @@
 
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RentalController;
+use App\Http\Controllers\VclassController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
+Route::get('/cars/create', [CarController::class, 'create'])->middleware('auth')->name('cars.create');
+Route::get('/cars/edit/{id}', [CarController::class, 'edit'])->middleware('auth')->name('cars.edit');
+Route::put('/cars/update/{id}', [CarController::class, 'update'])->middleware('auth')->name('cars.update');
+Route::post('/cars/store', [CarController::class, 'store'])->middleware('auth')->name('cars.store');
+Route::get('/cars/{id}', [CarController::class, 'show'])->name('cars.show');
+Route::delete('/cars/{id}', [CarController::class, 'destroy'])->middleware('auth')->name('cars.destroy');
+
+Route::get('/vclass', [VclassController::class, 'index'])->middleware('auth')->name('vclass.index');
+Route::get('/vclass/create', [VclassController::class, 'create'])->middleware('auth')->name('vclass.create');
+Route::post('/vclass/store', [VclassController::class, 'store'])->middleware('auth')->name('vclass.store');
+Route::get('/vclass/{id}/cars', [VclassController::class, 'indexByVclass'])->name('vclass.products');
+Route::get('/vclass/edit/{id}', [VclassController::class, 'edit'])->middleware('auth')->name('vclass.edit');
+Route::put('/vclass/update/{id}', [VclassController::class, 'update'])->middleware('auth')->name('vclass.update');
+Route::delete('/vclass/{id}', [VclassController::class, 'destroy'])->middleware('auth')->name('vclass.destroy');
+
+Route::get('/rentals', [RentalController::class, 'index'])->middleware('auth')->name('rental.index');
+Route::post('/vendas/store/{c_id}', [RentalController::class, 'store'])->middleware('auth')->name('rental.store');
+
 
 Route::get('/', function () {
     return view('welcome');

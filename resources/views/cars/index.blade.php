@@ -17,7 +17,7 @@
             </div>
 
             <div class="productButtons">
-                <a href="{{ route('products.show', $produto->id) }}">
+                <a href="{{-- {{ route('cars.show', $car->id) }}  --}}">
                     <div class="button">
                         Detalhes
                     </div>
@@ -27,24 +27,24 @@
                     Alugar
                 </div>
             </div>
-            @auth
+            {{-- @auth
                 @if( Auth::user()->isAdmin)
                     <div class="deleteButton" onclick="submitForm('destroy_{{ $car->id }}')"
                         title="Eliminar {{ $car->model }}">
                         <img src="/img/delete.svg">
-                        <form id="destroy_{{ $car->id }}" action="{{ route('products.destroy',$car->id) }}"
+                        <form id="destroy_{{ $car->id }}" action="{{ route('cars.destroy',$car->id) }}"
                             method="POST">
                             @csrf
                             @method('DELETE')
                         </form>
                     </div>
-                    <a href="{{ route('products.edit', $car->id) }}">
+                    <a href="{{ route('cars.edit', $car->id) }}">
                         <div class="editButton" title="Editar {{ $car->model }}">
                             <img src="/img/edit.svg">
                         </div>
                     </a>
                 @endif
-            @endauth
+            @endauth --}}
         </div>
 
     @endforeach
