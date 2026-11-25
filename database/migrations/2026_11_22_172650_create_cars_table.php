@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('model');
             $table->integer('year');
             $table->string('color');
+            $table->string('image')->nullable();
             $table->string('license_plate')->unique();
             $table->decimal('price_per_day', 8, 2);
             $table->unsignedBigInteger('vclass_id');
