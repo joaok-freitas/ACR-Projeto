@@ -22,7 +22,7 @@ class CarSeeder extends Seeder
                 'license_plate' => '43DO09',
                 'price_per_day' => 50.00,
                 'vclass_id' => 1,
-                'image' => 'https://res.cloudinary.com/islzolav/image/upload/v1795639156/iu8j1d9cjz0co6s2sc7h.jpg'
+                'image' => 'https://res.cloudinary.com/islzolav/image/upload/v1795639583/mrsffaotzloujlamd7ka.jpg'
             ],
             [
                 'make' => 'Hyundai',
