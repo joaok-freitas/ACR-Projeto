@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\CarController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 
 Route::get('/', function () {
     return view('welcome');
