@@ -18,7 +18,7 @@ Route::delete('/cars/{id}', [CarController::class, 'destroy'])->middleware('auth
 Route::get('/vclass', [VclassController::class, 'index'])->middleware('auth')->name('vclass.index');
 Route::get('/vclass/create', [VclassController::class, 'create'])->middleware('auth')->name('vclass.create');
 Route::post('/vclass/store', [VclassController::class, 'store'])->middleware('auth')->name('vclass.store');
-Route::get('/vclass/{id}/cars', [VclassController::class, 'indexByVclass'])->name('vclass.products');
+Route::get('/vclass/{id}/cars', [CarController::class, 'indexByVclass'])->name('vclass.cars');
 Route::get('/vclass/edit/{id}', [VclassController::class, 'edit'])->middleware('auth')->name('vclass.edit');
 Route::put('/vclass/update/{id}', [VclassController::class, 'update'])->middleware('auth')->name('vclass.update');
 Route::delete('/vclass/{id}', [VclassController::class, 'destroy'])->middleware('auth')->name('vclass.destroy');
