@@ -9,7 +9,7 @@
     <h1>Criar Carro</h1>
 @endisset
     <div id="createProductBox">
-        <form id="createProductForm" method="POST"
+        <form id="createCarForm" method="POST"
             @isset($car)
                 action={{ route('cars.update', $car->id) }}
             @else
@@ -67,7 +67,7 @@
                 </div>
             </a>
         </div>
-        <div class="button" onclick="submitForm('createProductForm')">
+        <div class="button" onclick="submitForm('createCarForm')">
             Gravar
         </div>
         @if(count($errors) > 0)

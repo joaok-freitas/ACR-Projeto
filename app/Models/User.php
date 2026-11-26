@@ -20,7 +20,7 @@ class User extends Authenticatable
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function rental(): HasMany
+    public function rentals(): HasMany
     {
         return $this->hasMany(Rental::class, 'user_id', 'id');
     }

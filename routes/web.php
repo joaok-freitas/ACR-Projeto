@@ -23,8 +23,9 @@ Route::get('/vclass/edit/{id}', [VclassController::class, 'edit'])->middleware('
 Route::put('/vclass/update/{id}', [VclassController::class, 'update'])->middleware('auth')->name('vclass.update');
 Route::delete('/vclass/{id}', [VclassController::class, 'destroy'])->middleware('auth')->name('vclass.destroy');
 
-Route::get('/rentals', [RentalController::class, 'index'])->middleware('auth')->name('rental.index');
-Route::post('/vendas/store/{c_id}', [RentalController::class, 'store'])->middleware('auth')->name('rental.store');
+Route::get('/rentals', [RentalController::class, 'index'])->middleware('auth')->name('rentals.index');
+Route::get('/rentals/create/{car_id}', [RentalController::class, 'create'])->middleware('auth')->name('rentals.create');
+Route::post('/rentals/store/', [RentalController::class, 'store'])->middleware('auth')->name('rentals.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
