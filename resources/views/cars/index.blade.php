@@ -36,10 +36,11 @@
                         Detalhes
                     </div>
                 </a>
-
-                <div class="button">
-                    Alugar
-                </div>
+                <a href="{{ route('rentals.create', $car->id) }}">
+                    <div class="button">
+                        Alugar
+                    </div>
+                </a>
             </div>
             @auth
                 @if( Auth::user()->isAdmin)

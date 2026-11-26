@@ -4,28 +4,36 @@
 
 @section('content')
 <div id="detailsBox">
-    <div class="productDetailsImage">
+    <div class="carDetailsImage">
         <img src="{{ $car->image }}">
     </div>
-    <div class="productDetailsName">
+    <div class="carDetailsName">
         <h2>{{ $car->make }} {{ $car->model }} {{ $car->year }}</h2>
     </div>
-    <div class="productDetailsCategory">
+    <div class="carDetailsCategory">
         <h2>Classe: {{ $car->vclass->name }}</h2>
     </div>
-    <div class="productDetailsCost">
-        <h2>{{ $car->price_per_day }}</h2>
+    <div class="carDetailsColor">
+        <h2>Cor: {{ $car->color }}</h2>
+    </div>
+    <div class="carDetailslicensePlate">
+        <h2>Matricula: {{ $car->license_plate }}</h2>
+    </div>
+    <div class="carDetailsPrice_per_day">
+        <h2>Preço por dia: {{ $car->price_per_day }}</h2>
     </div>
 
-    <div class="productDetailsButtons">
+    <div class="carDetailsButtons">
         <a href="{{ route('cars.index') }}">
             <div class="button">
                 Voltar
             </div>
         </a>
-        <div class="button">
-            Alugar
-        </div>
+        <a href="{{ route('rentals.create', $car->id) }}">
+            <div class="button">
+                Alugar
+            </div>
+        </a>
         @auth
             @if( Auth::user()->isAdmin)
                 <div class="deleteButton2" onclick="submitForm('destroy_{{ $car->id }}')"

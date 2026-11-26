@@ -12,8 +12,7 @@
         <input id="password" name="password" type="password" placeholder="Senha">
     </form>
     <div class="loginButtons">
-        <a href="">
-            {{-- {{ route(''cars'.index') }} POR FAZER --}}
+        <a href="{{ route('cars.highlight') }}">
             <div class="button">
                 Voltar
             </div>

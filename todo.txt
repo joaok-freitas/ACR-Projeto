@@ -1,2 +1,3 @@
-Ponto 4.5 (falta fazer o forgot password e relacionados)
-cars.index tem rotas comentadas
+Ordenação dos registos (ascendente/descendente) – com botões
+Página de contacto não é funcional
+Paginação nas listas

@@ -345,7 +345,7 @@ footer
     width: 50%;
 }
 
-.productDetailsImage
+.carDetailsImage
 {
     position: fixed;
     top: 19vh;
@@ -354,13 +354,13 @@ footer
     width: 34vw;
 }
 
-.productDetailsImage img
+.carDetailsImage img
 {
     max-width: 100%;
     max-height: 100%;
 }
 
-.productDetailsName
+.carDetailsName
 {
     position: fixed;
     top: 19vh;
@@ -372,13 +372,13 @@ footer
     text-align: center;
 }
 
-.productDetailsName h2
+.carDetailsName h2
 {
     font-size: 6vh;
     line-height: 10vh;
 }
 
-.productDetailsCategory
+.carDetailsCategory
 {
     position: fixed;
     top: 30vh;
@@ -390,14 +390,14 @@ footer
     color: crimson;
 }
 
-.productDetailsCategory p
+.carDetailsCategory p
 {
     font-weight: normal;
     font-size: 2.5vh;
     line-height: 5vh;
 }
 
-.productDetailsDescription
+.carDetailsDescription
 {
     position: fixed;
     top: 35vh;
@@ -408,13 +408,13 @@ footer
     text-align: justify;
 }
 
-.productDetailsDescription p
+.carDetailsDescription p
 {
     font-size: 3vh;
     line-height: 5vh;
 }
 
-.productDetailsCost
+.carDetailsCost
 {
     position: fixed;
     top: 75vh;
@@ -425,13 +425,13 @@ footer
     text-align: justify;
 }
 
-.productDetailsCost h2
+.carDetailsCost h2
 {
     font-size: 5vh;
     line-height: 6vh;
 }
 
-.productDetailsButtons
+.carDetailsButtons
 ,.createProductButtons
 ,.createCategoryButtons
 {
@@ -456,7 +456,7 @@ footer
     text-align: justify;
 }
 
-.productDetailsButtons a
+.carDetailsButtons a
 ,.loginButtons a
 ,.registerButtons a
 ,.createProductButtons a

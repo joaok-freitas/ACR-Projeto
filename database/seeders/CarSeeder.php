@@ -28,7 +28,7 @@ class CarSeeder extends Seeder
                 'make' => 'Hyundai',
                 'model' => 'Atos',
                 'year' => 1998,
-                'color' => 'Red',
+                'color' => 'Vermelho',
                 'license_plate' => '70LL25',
                 'price_per_day' => 45.00,
                 'vclass_id' => 2,

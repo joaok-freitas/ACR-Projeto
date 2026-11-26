@@ -9,6 +9,7 @@
         <p>Alugue o carro dos seus sonhos com facilidade e conveniência. Explore nossa ampla seleção de veículos e encontre o perfeito para sua próxima aventura.</p>
         <h2>{{ $car->make }} {{ $car->model }} {{ $car->year }}</h2>
         <h2>a partir de {{ (int) $car->price_per_day }}€</h2>
+        <img src="{{ $car->image }}">
         <a href="{{ route('cars.show', $car->id) }}">
             <div class="button">
                 Alugar Agora
