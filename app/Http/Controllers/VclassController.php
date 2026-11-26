@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Vclass;
 use App\Http\Requests\StoreVclassRequest;
 use App\Http\Requests\UpdateVclassRequest;
+use Illuminate\Support\Facades\Auth;
 
 class VclassController extends Controller
 {
@@ -13,7 +14,11 @@ class VclassController extends Controller
      */
     public function index()
     {
-        //
+        if ( ! Auth::user()->isAdmin)
+            return back();
+
+        $vclasses = Vclass::all();
+        return view('vclasses.index', ['vclasses' => $vclasses]);
     }
 
     /**
@@ -21,7 +26,7 @@ class VclassController extends Controller
      */
     public function create()
     {
-        //
+        return view('vclasses.create');
     }
 
     /**
@@ -29,7 +34,12 @@ class VclassController extends Controller
      */
     public function store(StoreVclassRequest $request)
     {
-        //
+        Vclass::create([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect(route('vclass.index'));
     }
 
     /**
@@ -43,24 +53,34 @@ class VclassController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Vclass $vclass)
+    public function edit($id)
     {
-        //
+        $vclass = Vclass::find($id);
+        return view('vclasses.create', ['vclass' => $vclass]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateVclassRequest $request, Vclass $vclass)
+    public function update(UpdateVclassRequest $request, $id)
     {
-        //
+        $vclass = Vclass::find($id);
+        $vclass->name = $request->name;
+        $vclass->description = $request->description;
+        $vclass->save();
+        return redirect(route('vclass.index'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Vclass $vclass)
+    public function destroy(int $id)
     {
-        //
+        if ( ! Auth::user()->isAdmin)
+            return back();
+
+        $vclass = Vclass::find($id);
+        $vclass->delete();
+        return redirect(route('vclass.index'));
     }
 }
