@@ -52,9 +52,11 @@
                 <a href="{{ route('cars.index') }}" class="btn btn-rac-secondary">
                     Voltar
                 </a>
-                <a href="{{ route('rentals.create', $car->id) }}" class="btn btn-rac-primary">
-                    Alugar
-                </a>
+                    @if(!Auth::user() || !Auth::user()->isAdmin)
+                        <a href="{{ route('rentals.create', $car->id) }}" class="btn btn-rac-primary">
+                            Alugar
+                        </a>
+                    @endif
             </div>
         </div>
     </div>

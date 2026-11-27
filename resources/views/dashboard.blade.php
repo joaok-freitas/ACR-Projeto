@@ -19,12 +19,12 @@
             </div>
             <div class="col">
                 <a href="{{ route('vclass.index') }}" class="dashboard-tile">
-                    <p>Ver Categorias</p>
+                    <p>Ver Classes</p>
                 </a>
             </div>
             <div class="col">
                 <a href="{{ route('vclass.create') }}" class="dashboard-tile">
-                    <p>Criar Categoria</p>
+                    <p>Criar Classes</p>
                 </a>
             </div>
         @else

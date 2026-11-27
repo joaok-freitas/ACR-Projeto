@@ -3,7 +3,7 @@
 @section('title', 'Rent a Car - Criar Carro')
 
 @section('content')
-<div id="createProductBox" class="page-card form-card">
+<div id="createCarBox" class="page-card form-card">
     @isset($car)
         <h1 class="page-heading mb-4">Editar Carro {{ $car->license_plate }}</h1>
     @else
@@ -76,7 +76,7 @@
                     </button>
                 </div>
                 <input type="hidden" id="image" name="image" value="{{ old('image') == null && isset($car) ? $car->image : old('image') }}" required>
-                <div id="editProductImage" class="image-preview-wrap">
+                <div id="editCarImage" class="image-preview-wrap">
                     <img class="car-preview-img" src="{{ old('image') == null && isset($car) ? $car->image : old('image') }}" alt="Imagem do carro">
                 </div>
             </div>
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log("Upload bem-sucedido! URL:", result.info.secure_url);
 
             document.getElementById('image').value = result.info.secure_url;
-            let divPreview = document.getElementById('editProductImage');
+            let divPreview = document.getElementById('editCarImage');
             divPreview.querySelector('img').src = result.info.secure_url;
         }
 

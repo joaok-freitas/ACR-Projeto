@@ -10,7 +10,7 @@ Rent a Car -
 @endsection
 
 @section('content')
-<div id="createCategoryBox" class="page-card form-card-narrow">
+<div id="createVclassBox" class="page-card form-card-narrow">
     <form id="createVclassForm" method="POST"
         action="{{ isset($vclass) ? route('vclass.update', $vclass->id) : route('vclass.store') }}">
         @csrf

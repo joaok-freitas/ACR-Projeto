@@ -3,7 +3,7 @@
 @section('title', 'Rent a Car - Classes')
 
 @section('content')
-<div id="categoryBox" class="page-card list-card-narrow">
+<div id="vclassesBox" class="page-card list-card-narrow">
     <div class="d-flex flex-column gap-3">
         @foreach($vclasses as $vclass)
             <div class="vclass-item">

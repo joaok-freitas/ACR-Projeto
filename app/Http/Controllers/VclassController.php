@@ -26,6 +26,9 @@ class VclassController extends Controller
      */
     public function create()
     {
+        if ( ! Auth::user()->isAdmin)
+            return back();
+
         return view('vclasses.create');
     }
 
@@ -34,6 +37,9 @@ class VclassController extends Controller
      */
     public function store(StoreVclassRequest $request)
     {
+        if ( ! Auth::user()->isAdmin)
+            return back();
+            
         Vclass::create([
             'name' => $request->name,
             'description' => $request->description,
@@ -55,6 +61,9 @@ class VclassController extends Controller
      */
     public function edit($id)
     {
+        if ( ! Auth::user()->isAdmin)
+            return back();
+
         $vclass = Vclass::find($id);
         return view('vclasses.create', ['vclass' => $vclass]);
     }
@@ -64,6 +73,9 @@ class VclassController extends Controller
      */
     public function update(UpdateVclassRequest $request, $id)
     {
+        if ( ! Auth::user()->isAdmin)
+            return back();
+
         $vclass = Vclass::find($id);
         $vclass->name = $request->name;
         $vclass->description = $request->description;

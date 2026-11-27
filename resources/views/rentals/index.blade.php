@@ -3,7 +3,7 @@
 @section('title', 'Rent a Car - Alugueres realizados')
 
 @section('content')
-<div id="salesBox" class="page-card list-card">
+<div id="rentalsBox" class="page-card list-card">
     <div class="d-flex flex-column gap-3">
         @foreach($rentals as $rental)
             <article class="rental-item">
