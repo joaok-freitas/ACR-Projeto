@@ -1,40 +1,56 @@
 @extends('layouts.rentacar')
 
 @section('title', 'Rent a Car - Efetuar Reserva')
+
 @section('content')
-<div class="div" id="createRentalBox">
+<div id="createRentalBox" class="page-card form-card-narrow">
     <form id="createRentalForm" method="POST" action="{{ route('rentals.store') }}">
-    @csrf
-        <h1>Carro a reservar</h1>
-            <p>{{ $car->make }} {{ $car->model }} {{ $car->year }}</p>
+        @csrf
+        <div class="mb-4">
+            <h1 class="page-heading mb-1">Carro a reservar</h1>
+            <p class="fs-5 text-muted mb-0">{{ $car->make }} {{ $car->model }} {{ $car->year }}</p>
+        </div>
 
-        <h1>Dia de início</h1>
-        <input id="start_date" name="start_date" type="date" value="{{ old('start_date') }}">
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+                <label for="start_date" class="form-label">Dia de início</label>
+                <input id="start_date" name="start_date" type="date" class="form-control" value="{{ old('start_date') }}">
+            </div>
 
-        <h1>Dia de fim</h1>
-        <input id="end_date" name="end_date" type="date" value="{{ old('end_date') }}">
+            <div class="col-sm-6">
+                <label for="end_date" class="form-label">Dia de fim</label>
+                <input id="end_date" name="end_date" type="date" class="form-control" value="{{ old('end_date') }}">
+            </div>
+        </div>
 
-        <p>Preço por dia: {{ $car->price_per_day }}€</p>
-        <p>Total: <span id="total-price">—</span></p>
+        <div class="rental-summary-box mb-4">
+            <p class="mb-1">Preço por dia: {{ $car->price_per_day }}€</p>
+            <p class="mb-0">Total: <span id="total-price" class="rental-total-value">—</span></p>
+        </div>
 
         <input type="hidden" name="car_id" value="{{ $car->id }}">
-    </form>
-    <div class="createRentalButtons">
-        <a href="{{ route('rentals.index') }}">
-            <div class="button">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <a href="{{ route('rentals.index') }}" class="btn btn-rac-secondary">
                 Voltar
-            </div>
-        </a>
-        <div class="button" onclick="submitForm('createRentalForm')">
-            Gravar
+            </a>
+            <button type="submit" class="btn btn-rac-primary">
+                Gravar
+            </button>
         </div>
-    </div>
+    </form>
+
     @if(count($errors) > 0)
-        @foreach ($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
+        <div class="alert alert-danger rac-errors" role="alert">
+            @foreach ($errors->all() as $error)
+                <p class="mb-1">{{ $error }}</p>
+            @endforeach
+        </div>
     @endif
 </div>
+@endsection
+
+@push('scripts')
 <script>
     const startDate = document.getElementById('start_date');
     const endDate = document.getElementById('end_date');
@@ -63,4 +79,4 @@
     endDate.addEventListener('change', updateTotal);
     updateTotal();
 </script>
-@endsection
+@endpush

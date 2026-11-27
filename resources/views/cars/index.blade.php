@@ -3,70 +3,57 @@
 @section('title', 'Rent a Car - Carros')
 
 @section('content')
-<h3>
-    <a href="{{ route('cars.index') }}"
-        @if($idVclassAtiva == null)
-            class="selected"
-        @endif
-        >Todos os veículos</a>
+<nav class="filter-nav" aria-label="Filtrar por classe de veículo">
+    <a href="{{ route('cars.index') }}" @class(['filter-pill', 'is-active' => $idVclassAtiva == null])>
+        Todos os veículos
+    </a>
     @foreach ($vclasses as $vclass)
-        <a href="{{ route('vclass.cars', $vclass->id) }}"
-            @if($vclass->id == $idVclassAtiva)
-                class="selected"
-            @endif
-            >{{ $vclass->name }}</a>
+        <a href="{{ route('vclass.cars', $vclass->id) }}" @class(['filter-pill', 'is-active' => $vclass->id == $idVclassAtiva])>
+            {{ $vclass->name }}
+        </a>
     @endforeach
-</h3>
-<div id="contentBox">
+</nav>
+
+<div id="contentBox" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     @foreach ($cars as $car)
-        <div class="productBox">
-            <div class="productImage">
-                <img src="{{  $car->image }}">
-            </div>
-            <div class="productName">
-                <h2>{{  $car->Model }} {{ $car->make }}</h2>
-            </div>
-            <div class="productCost">
-                <h2>{{  $car->price_per_day }}</h2>
-            </div>
+        <div class="col">
+            <article class="car-card">
+                <div class="car-card-media">
+                    <img src="{{ $car->image }}" alt="{{ $car->make }} {{ $car->model }}">
 
-            <div class="productButtons">
-                <a href="{{ route('cars.show', $car->id) }}">
-                    <div class="button">
-                        Detalhes
+                    @auth
+                        @if(Auth::user()->isAdmin)
+                            <div class="car-card-admin">
+                                <a href="{{ route('cars.edit', $car->id) }}" class="icon-action-btn" title="Editar {{ $car->model }}">
+                                    <img src="/img/edit.svg" alt="Editar {{ $car->model }}">
+                                </a>
+                                <form id="destroy_{{ $car->id }}" action="{{ route('cars.destroy', $car->id) }}" method="POST" class="m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="icon-action-btn icon-action-btn-danger" title="Eliminar {{ $car->model }}">
+                                        <img src="/img/delete.svg" alt="Eliminar {{ $car->model }}">
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
+                    @endauth
+                </div>
+
+                <div class="car-card-body">
+                    <h2 class="car-card-title">{{ $car->make }} {{ $car->model }}</h2>
+                    <p class="car-card-price">{{ $car->price_per_day }}</p>
+
+                    <div class="car-card-actions">
+                        <a href="{{ route('cars.show', $car->id) }}" class="btn btn-rac-secondary">
+                            Detalhes
+                        </a>
+                        <a href="{{ route('rentals.create', $car->id) }}" class="btn btn-rac-primary">
+                            Alugar
+                        </a>
                     </div>
-                </a>
-                <a href="{{ route('rentals.create', $car->id) }}">
-                    <div class="button">
-                        Alugar
-                    </div>
-                </a>
-            </div>
-            @auth
-                @if( Auth::user()->isAdmin)
-                    <div class="deleteButton" onclick="submitForm('destroy_{{ $car->id }}')"
-                        title="Eliminar {{ $car->model }}">
-                        <img src="/img/delete.svg">
-                        <form id="destroy_{{ $car->id }}" action="{{ route('cars.destroy',$car->id) }}"
-                            method="POST">
-                            @csrf
-                            @method('DELETE')
-                        </form>
-                    </div>
-                    <a href="{{ route('cars.edit', $car->id) }}">
-                        <div class="editButton" title="Editar {{ $car->model }}">
-                            <img src="/img/edit.svg">
-                        </div>
-                    </a>
-                @endif
-            @endauth
+                </div>
+            </article>
         </div>
-
     @endforeach
 </div>
 @endsection
-
-
-
-
-

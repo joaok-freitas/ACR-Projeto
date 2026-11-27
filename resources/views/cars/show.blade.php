@@ -3,55 +3,60 @@
 @section('title', 'Rent a Car - Detalhes')
 
 @section('content')
-<div id="detailsBox">
-    <div class="carDetailsImage">
-        <img src="{{ $car->image }}">
-    </div>
-    <div class="carDetailsName">
-        <h2>{{ $car->make }} {{ $car->model }} {{ $car->year }}</h2>
-    </div>
-    <div class="carDetailsCategory">
-        <h2>Classe: {{ $car->vclass->name }}</h2>
-    </div>
-    <div class="carDetailsColor">
-        <h2>Cor: {{ $car->color }}</h2>
-    </div>
-    <div class="carDetailslicensePlate">
-        <h2>Matricula: {{ $car->license_plate }}</h2>
-    </div>
-    <div class="carDetailsPrice_per_day">
-        <h2>Preço por dia: {{ $car->price_per_day }}</h2>
-    </div>
+<div id="detailsBox" class="page-card">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+            <div class="car-detail-media">
+                <img src="{{ $car->image }}" alt="{{ $car->make }} {{ $car->model }}">
+            </div>
+        </div>
 
-    <div class="carDetailsButtons">
-        <a href="{{ route('cars.index') }}">
-            <div class="button">
-                Voltar
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <h2 class="page-heading mb-0">{{ $car->make }} {{ $car->model }} {{ $car->year }}</h2>
+
+                @auth
+                    @if(Auth::user()->isAdmin)
+                        <div class="d-flex gap-2 flex-shrink-0">
+                            <a href="{{ route('cars.edit', $car->id) }}" class="icon-action-btn" title="Editar {{ $car->make }} {{ $car->model }}">
+                                <img src="/img/edit.svg" alt="Editar {{ $car->make }} {{ $car->model }}">
+                            </a>
+                            <form id="destroy_{{ $car->id }}" action="{{ route('cars.destroy', $car->id) }}" method="POST" class="m-0">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="icon-action-btn icon-action-btn-danger" title="Eliminar {{ $car->make }} {{ $car->model }}">
+                                    <img src="/img/delete.svg" alt="Eliminar {{ $car->make }} {{ $car->model }}">
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                @endauth
             </div>
-        </a>
-        <a href="{{ route('rentals.create', $car->id) }}">
-            <div class="button">
-                Alugar
-            </div>
-        </a>
-        @auth
-            @if( Auth::user()->isAdmin)
-                <div class="deleteButton2" onclick="submitForm('destroy_{{ $car->id }}')"
-                    title="Eliminar {{ $car->make }} {{ $car->model }}">
-                    <img src="/img/delete.svg">
-                    <form id="destroy_{{ $car->id }}" action="{{ route('cars.destroy',$car->id) }}"
-                        method="POST">
-                        @csrf
-                        @method('DELETE')
-                    </form>
+
+            <div class="spec-list">
+                <div class="spec-row">
+                    <h2>Classe: {{ $car->vclass->name }}</h2>
                 </div>
-                <a href="{{ route('cars.edit', $car->id) }}">
-                    <div class="editButton2" title="Editar {{ $car->make }} {{ $car->model }}">
-                        <img src="/img/edit.svg">
-                    </div>
+                <div class="spec-row">
+                    <h2>Cor: {{ $car->color }}</h2>
+                </div>
+                <div class="spec-row">
+                    <h2>Matricula: {{ $car->license_plate }}</h2>
+                </div>
+                <div class="spec-row spec-row-price">
+                    <h2>Preço por dia: {{ $car->price_per_day }}</h2>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('cars.index') }}" class="btn btn-rac-secondary">
+                    Voltar
                 </a>
-            @endif
-        @endauth
+                <a href="{{ route('rentals.create', $car->id) }}" class="btn btn-rac-primary">
+                    Alugar
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 @endsection

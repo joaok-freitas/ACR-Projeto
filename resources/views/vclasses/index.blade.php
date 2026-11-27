@@ -3,28 +3,26 @@
 @section('title', 'Rent a Car - Classes')
 
 @section('content')
-<div id="categoryBox">
-    @foreach($vclasses as $vclass)
-        <div class="categoryItemBox">
-            <div class="categoryName">
-                <h2> {{ $vclass->name }} </h2>
-            </div>
-            <a href="{{ route('vclass.edit', $vclass->id) }}">
-                <div class="editButton" title="Editar {{ $vclass->name }}">
-                    <img src="/img/edit.svg">
-                </div>
-            </a>
-            <div class="deleteButton" onclick="submitForm('destroy_{{ $vclass->id }}')"
-                title="Eliminar {{ $vclass->name }}">
-                <img src="/img/delete.svg">
-                <form id="destroy_{{ $vclass->id }}" action="{{ route('vclass.destroy', $vclass->id) }}"
-                    method="POST">
-                    @csrf
-                    @method('DELETE')
-                </form>
-            </div>
-        </div>
-    @endforeach
-</div>
+<div id="categoryBox" class="page-card list-card-narrow">
+    <div class="d-flex flex-column gap-3">
+        @foreach($vclasses as $vclass)
+            <div class="vclass-item">
+                <h2 class="vclass-name">{{ $vclass->name }}</h2>
 
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <a href="{{ route('vclass.edit', $vclass->id) }}" class="icon-action-btn" title="Editar {{ $vclass->name }}">
+                        <img src="/img/edit.svg" alt="Editar {{ $vclass->name }}">
+                    </a>
+                    <form id="destroy_{{ $vclass->id }}" action="{{ route('vclass.destroy', $vclass->id) }}" method="POST" class="m-0">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="icon-action-btn icon-action-btn-danger" title="Eliminar {{ $vclass->name }}">
+                            <img src="/img/delete.svg" alt="Eliminar {{ $vclass->name }}">
+                        </button>
+                    </form>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</div>
 @endsection

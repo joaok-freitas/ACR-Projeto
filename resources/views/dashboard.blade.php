@@ -3,19 +3,37 @@
 @section('title', 'Rent a Car - Painel de Controlo')
 
 @section('content')
-    <div id="dashboardBox">
-        <a href="{{ route('cars.index') }}"><p>Ver carros</p></a>
+<div id="dashboardBox" class="page-card list-card-narrow">
+    <div class="row row-cols-1 row-cols-sm-2 g-3">
+        <div class="col">
+            <a href="{{ route('cars.index') }}" class="dashboard-tile">
+                <p>Ver carros</p>
+            </a>
+        </div>
+
         @if(Auth::user()->isAdmin)
-            <a href="{{ route('cars.create') }}"><p>Criar carro</p></a>
-            <a href="{{ route('vclasses.index') }}"><p>Ver Categorias</p></a>
-            <a href="{{ route('vclasses.create') }}"><p>Criar Categoria</p></a>
+            <div class="col">
+                <a href="{{ route('cars.create') }}" class="dashboard-tile">
+                    <p>Criar carro</p>
+                </a>
+            </div>
+            <div class="col">
+                <a href="{{ route('vclass.index') }}" class="dashboard-tile">
+                    <p>Ver Categorias</p>
+                </a>
+            </div>
+            <div class="col">
+                <a href="{{ route('vclass.create') }}" class="dashboard-tile">
+                    <p>Criar Categoria</p>
+                </a>
+            </div>
         @else
-            <a href="{{ route('rentals.index') }}"><p>As minhas reservas</p></a>
+            <div class="col">
+                <a href="{{ route('rentals.index') }}" class="dashboard-tile">
+                    <p>As minhas reservas</p>
+                </a>
+            </div>
         @endif
     </div>
+</div>
 @endsection
-
-
-
-
-
