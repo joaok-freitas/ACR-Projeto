@@ -122,6 +122,8 @@ document.addEventListener('DOMContentLoaded', function() {
         cloudName: cloudName,
         uploadPreset: uploadPreset,
         sources: ['local', 'url'],
+        clientAllowedFormats: ['jpg', 'jpeg', 'png', 'webp'],
+        maxFileSize: 5000000,
         multiple: false,
         maxFiles: 1,
         cropping: false,

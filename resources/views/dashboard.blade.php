@@ -24,7 +24,7 @@
             </div>
             <div class="col">
                 <a href="{{ route('vclass.create') }}" class="dashboard-tile">
-                    <p>Criar Classes</p>
+                    <p>Criar Classe</p>
                 </a>
             </div>
         @else

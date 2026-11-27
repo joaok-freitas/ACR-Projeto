@@ -28,8 +28,8 @@ class UpdateVclassRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|max:255',
-            'description' => 'nullable|max:255',
+            'name' => 'required|string|max:255|min:3',
+            'description' => 'nullable|string|max:255',
         ];
     }
 
@@ -38,7 +38,10 @@ class UpdateVclassRequest extends FormRequest
         return [
             'name.required' => 'O Nome da Classe é obrigatório.',
             'name.max' => 'O Nome da Classe não pode ter mais de 255 caracteres.',
+            'name.min' => 'O Nome da Classe não pode ter menos de 3 caracteres.',
+            'name.string' => 'O Nome da Classe deve ser texto.',
             'description.max' => 'A Descrição da Classe não pode ter mais de 255 caracteres.',
+            'description.string' => 'A Descrição da Classe deve ser texto.',
         ];
     }
 }
