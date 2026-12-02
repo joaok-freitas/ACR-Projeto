@@ -10,16 +10,16 @@
                 <p>Ver carros</p>
             </a>
         </div>
+        <div class="col">
+            <a href="{{ route('vclass.index') }}" class="dashboard-tile">
+                <p>Ver Classes</p>
+            </a>
+        </div>
 
         @if(Auth::user()->isAdmin)
             <div class="col">
                 <a href="{{ route('cars.create') }}" class="dashboard-tile">
                     <p>Criar carro</p>
-                </a>
-            </div>
-            <div class="col">
-                <a href="{{ route('vclass.index') }}" class="dashboard-tile">
-                    <p>Ver Classes</p>
                 </a>
             </div>
             <div class="col">

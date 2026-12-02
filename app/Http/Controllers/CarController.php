@@ -2,40 +2,62 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Car;
 use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
+use App\Models\Car;
 use App\Models\Vclass;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class CarController extends Controller
 {
-    public function indexByVclass($id)
+    public function indexByVclass(Request $request, int|string|null $id = null): View
     {
         $vclasses = Vclass::all();
-        if($id == null)
-        {
-            $cars = Car::all();
+        $order = match ($request->query('order')) {
+            'asc' => 'asc',
+            'desc' => 'desc',
+            default => null,
+        };
+
+        if ($id === null) {
+            $carsQuery = Car::query();
+            $activeVclassId = null;
+        } else {
+            $vclass = Vclass::findOrFail($id);
+            $carsQuery = $vclass->cars();
+            $activeVclassId = $vclass->id;
         }
-        else
-        {
-            $vclass = Vclass::find($id);
-            $cars = $vclass->cars;
+
+        if ($order !== null) {
+            $carsQuery->orderBy('price_per_day', $order)->orderBy('id');
         }
-        return view('cars.index', ['cars' => $cars, 'vclasses' => $vclasses, 'idVclassAtiva' => $id]);
+
+        $cars = $carsQuery->get();
+
+        return view('cars.index', [
+            'cars' => $cars,
+            'vclasses' => $vclasses,
+            'idVclassAtiva' => $activeVclassId,
+            'ordemAtiva' => $order,
+        ]);
     }
+
     public function highlight()
     {
         $car = Car::inRandomOrder()->first();
+
         return view('welcome', ['car' => $car]);
 
     }
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): View
     {
-        return $this->indexByVclass(null);
+        return $this->indexByVclass($request, null);
     }
 
     /**
@@ -47,6 +69,7 @@ class CarController extends Controller
             return back();
         }
         $vclasses = Vclass::all();
+
         return view('cars.create', ['vclasses' => $vclasses]);
     }
 
@@ -56,14 +79,14 @@ class CarController extends Controller
     public function store(StoreCarRequest $request)
     {
         $car = Car::create([
-            "make" => $request->make,
-            "model" => $request->model,
-            "year" => $request->year,
-            "color" => $request->color,
-            "image" => $request->image,
-            "license_plate" => $request->license_plate,
-            "price_per_day" => $request->price_per_day,
-            "vclass_id" => $request->vclass,
+            'make' => $request->make,
+            'model' => $request->model,
+            'year' => $request->year,
+            'color' => $request->color,
+            'image' => $request->image,
+            'license_plate' => $request->license_plate,
+            'price_per_day' => $request->price_per_day,
+            'vclass_id' => $request->vclass,
         ]);
 
         return redirect(route('cars.show', $car->id));
@@ -75,6 +98,7 @@ class CarController extends Controller
     public function show(int $id)
     {
         $car = Car::find($id);
+
         return view('cars.show', ['car' => $car]);
     }
 
@@ -88,6 +112,7 @@ class CarController extends Controller
         }
         $car = Car::find($id);
         $vclasses = Vclass::all();
+
         return view('cars.create', ['vclasses' => $vclasses, 'car' => $car]);
     }
 
@@ -108,6 +133,7 @@ class CarController extends Controller
         $car->vclass_id = $request->vclass;
 
         $car->save();
+
         return redirect(route('cars.show', $car->id));
     }
 
@@ -122,6 +148,7 @@ class CarController extends Controller
 
         $car = Car::find($id);
         $car->delete();
+
         return redirect(route('cars.index'));
     }
 }

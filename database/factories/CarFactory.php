@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Car;
+use App\Models\Vclass;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,14 @@ class CarFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'make' => fake()->company(),
+            'model' => fake()->word(),
+            'year' => fake()->numberBetween(2005, 2026),
+            'color' => fake()->safeColorName(),
+            'image' => fake()->imageUrl(),
+            'license_plate' => strtoupper(fake()->unique()->bothify('??##??')),
+            'price_per_day' => fake()->randomFloat(2, 30, 250),
+            'vclass_id' => Vclass::factory(),
         ];
     }
 }

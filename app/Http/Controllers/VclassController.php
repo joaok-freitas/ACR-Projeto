@@ -2,22 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Vclass;
 use App\Http\Requests\StoreVclassRequest;
 use App\Http\Requests\UpdateVclassRequest;
+use App\Models\Vclass;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class VclassController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
-        if ( ! Auth::user()->isAdmin)
-            return back();
-
         $vclasses = Vclass::all();
+
         return view('vclasses.index', ['vclasses' => $vclasses]);
     }
 
@@ -26,8 +25,9 @@ class VclassController extends Controller
      */
     public function create()
     {
-        if ( ! Auth::user()->isAdmin)
+        if (! Auth::user()->isAdmin) {
             return back();
+        }
 
         return view('vclasses.create');
     }
@@ -37,9 +37,10 @@ class VclassController extends Controller
      */
     public function store(StoreVclassRequest $request)
     {
-        if ( ! Auth::user()->isAdmin)
+        if (! Auth::user()->isAdmin) {
             return back();
-            
+        }
+
         Vclass::create([
             'name' => $request->name,
             'description' => $request->description,
@@ -61,10 +62,12 @@ class VclassController extends Controller
      */
     public function edit($id)
     {
-        if ( ! Auth::user()->isAdmin)
+        if (! Auth::user()->isAdmin) {
             return back();
+        }
 
         $vclass = Vclass::find($id);
+
         return view('vclasses.create', ['vclass' => $vclass]);
     }
 
@@ -73,13 +76,15 @@ class VclassController extends Controller
      */
     public function update(UpdateVclassRequest $request, $id)
     {
-        if ( ! Auth::user()->isAdmin)
+        if (! Auth::user()->isAdmin) {
             return back();
+        }
 
         $vclass = Vclass::find($id);
         $vclass->name = $request->name;
         $vclass->description = $request->description;
         $vclass->save();
+
         return redirect(route('vclass.index'));
     }
 
@@ -88,11 +93,13 @@ class VclassController extends Controller
      */
     public function destroy(int $id)
     {
-        if ( ! Auth::user()->isAdmin)
+        if (! Auth::user()->isAdmin) {
             return back();
+        }
 
         $vclass = Vclass::find($id);
         $vclass->delete();
+
         return redirect(route('vclass.index'));
     }
 }

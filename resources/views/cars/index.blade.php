@@ -3,16 +3,59 @@
 @section('title', 'Rent a Car - Carros')
 
 @section('content')
+@php
+    $sortAction = $idVclassAtiva === null
+        ? route('cars.index')
+        : route('vclass.cars', $idVclassAtiva);
+@endphp
+
 <nav class="filter-nav" aria-label="Filtrar por classe de veículo">
-    <a href="{{ route('cars.index') }}" @class(['filter-pill', 'is-active' => $idVclassAtiva == null])>
+    <a href="{{ route('cars.index', $ordemAtiva ? ['order' => $ordemAtiva] : []) }}" @class(['filter-pill', 'is-active' => $idVclassAtiva === null])>
         Todos os veículos
     </a>
     @foreach ($vclasses as $vclass)
-        <a href="{{ route('vclass.cars', $vclass->id) }}" @class(['filter-pill', 'is-active' => $vclass->id == $idVclassAtiva])>
+        <a href="{{ route('vclass.cars', $ordemAtiva ? ['id' => $vclass->id, 'order' => $ordemAtiva] : $vclass->id) }}" @class(['filter-pill', 'is-active' => $vclass->id === $idVclassAtiva])>
             {{ $vclass->name }}
         </a>
     @endforeach
 </nav>
+
+<div class="sort-bar">
+    <span class="sort-bar-label">Ordenar por preço:</span>
+    <form method="GET" action="{{ $sortAction }}" class="sort-bar-actions" role="group" aria-label="Ordenar veículos por preço">
+        <button
+            type="submit"
+            name="order"
+            value="asc"
+            @class([
+                'btn',
+                'btn-rac-primary' => $ordemAtiva === 'asc',
+                'btn-rac-secondary' => $ordemAtiva !== 'asc',
+            ])
+            aria-pressed="{{ $ordemAtiva === 'asc' ? 'true' : 'false' }}"
+        >
+            &uarr; Ascendente
+        </button>
+        <button
+            type="submit"
+            name="order"
+            value="desc"
+            @class([
+                'btn',
+                'btn-rac-primary' => $ordemAtiva === 'desc',
+                'btn-rac-secondary' => $ordemAtiva !== 'desc',
+            ])
+            aria-pressed="{{ $ordemAtiva === 'desc' ? 'true' : 'false' }}"
+        >
+            &darr; Descendente
+        </button>
+        @if ($ordemAtiva !== null)
+            <a href="{{ $sortAction }}" class="sort-reset-link">
+                Limpar
+            </a>
+        @endif
+    </form>
+</div>
 
 <div id="contentBox" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     @foreach ($cars as $car)
